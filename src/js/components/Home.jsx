@@ -1,26 +1,52 @@
-import React from "react";
+import React, { useState } from "react";
 
-//include images into your bundle
-import rigoImage from "../../img/rigo-baby.jpg";
-
-//create your first component
 const Home = () => {
-	return (
-		<div className="text-center">
-            
+	const [task, setTask] = useState("");
+	const [tasks, setTasks] = useState([]);
 
-			<h1 className="text-center mt-5">Hello Rigo!</h1>
-			<p>
-				<img src={rigoImage} />
-			</p>
-			<a href="#" className="btn btn-success">
-				If you see this green button... bootstrap is working...
-			</a>
-			<p>
-				Made by{" "}
-				<a href="http://www.4geeksacademy.com">4Geeks Academy</a>, with
-				love!
-			</p>
+	const handleKeyDown = (event) => {
+		if (event.key === "Enter" && task.trim() !== "") {
+			setTasks([...tasks, task.trim()]);
+			setTask("");
+		}
+	};
+
+	const removeTask = (indexToDelete) => {
+		setTasks(tasks.filter((_, index) => index !== indexToDelete));
+	};
+
+	return (
+		<div className="todo-app">
+			<div className="todo-card">
+				<h1>Lista de tareas</h1>
+				<input
+					type="text"
+					className="todo-input"
+					placeholder="Escribe una tarea"
+					value={task}
+					onChange={(event) => setTask(event.target.value)}
+					onKeyDown={handleKeyDown}
+				/>
+				<ul className="todo-list">
+					{tasks.length === 0 ? (
+						<li className="todo-empty">No hay tareas, añadir tareas</li>
+					) : (
+						tasks.map((item, index) => (
+							<li key={`${item}-${index}`} className="todo-item">
+								<span className="todo-text">{item}</span>
+								<button
+									type="button"
+									className="todo-delete"
+									aria-label={`Eliminar ${item}`}
+									onClick={() => removeTask(index)}
+								>
+									×
+								</button>
+							</li>
+						))
+					)}
+				</ul>
+			</div>
 		</div>
 	);
 };
